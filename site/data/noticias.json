@@ -1,0 +1,149 @@
+{
+  "_leia": "Fonte única das notícias. 'categoria' precisa existir em categorias.json. 'data' no formato AAAA-MM-DD. 'imagem' e o caminho dentro de site/. O site ordena do mais recente para o mais antigo.",
+  "atualizado": "2026-12-03",
+  "noticias": [
+    {
+      "id": "asfalto-sao-vicente",
+      "titulo": "Asfalto prometido em 2023 chega ao bairro São Vicente — e a obra não termina",
+      "resumo": "Moradores convivem há três anos com buracos e poeira na porta de casa. Prefeitura diz que retomada depende de repasse estadual; empresa responsável alega atraso no pagamento.",
+      "data": "2026-12-03",
+      "categoria": "crateus",
+      "fonte": "Gabriel Bento",
+      "imagem": "assets/obra.jpg",
+      "destaque": true,
+      "url": ""
+    },
+    {
+      "id": "emprestimo-saneamento",
+      "titulo": "Assembleia aprova empréstimo de R$ 40 mi para saneamento em 13 municípios",
+      "resumo": "Recurso vai para obras de esgotamento no Sertão dos Crateús. Votação teve 28 votos favoráveis e 4 contrários.",
+      "data": "2026-12-03",
+      "categoria": "politica",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "frigorifico-ipueiras",
+      "titulo": "Frigorífico de ovinos abre 120 vagas e muda a rotina de Ipueiras",
+      "resumo": "Agroindústria da COOPERAMUNS atende cerca de 50 produtores da região e começa a operar em janeiro.",
+      "data": "2026-12-03",
+      "categoria": "economia",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "final-campeonato-crateuense",
+      "titulo": "Final do Campeonato Crateuense será no campo do Poti",
+      "resumo": "Decisão acontece no domingo, às 16h, com entrada gratuita.",
+      "data": "2026-12-03",
+      "categoria": "esporte",
+      "fonte": "Redação",
+      "imagem": "assets/futebol.jpg",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "uece-60-vagas",
+      "titulo": "Uece abre 60 vagas em Crateús e amplia curso de Medicina",
+      "resumo": "Seleção usa a nota do Enem. Inscrições começam em janeiro.",
+      "data": "2026-12-03",
+      "categoria": "educacao",
+      "fonte": "Redação",
+      "imagem": "assets/escola.jpg",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "coleta-lixo-centro",
+      "titulo": "Coleta de lixo volta ao normal no Centro após 5 dias",
+      "resumo": "Serviço havia sido suspenso por falha no caminhão compactador.",
+      "data": "2026-12-03",
+      "categoria": "crateus",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "escola-santana",
+      "titulo": "Escola do distrito de Santana reabre com 320 alunos",
+      "resumo": "Unidade passou por reforma de 8 meses na estrutura e na quadra.",
+      "data": "2026-12-03",
+      "categoria": "educacao",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "hospital-sao-lucas",
+      "titulo": "Hospital São Lucas amplia atendimento pediátrico",
+      "resumo": "Plantão passa a ter dois pediatras por turno a partir de segunda.",
+      "data": "2026-12-03",
+      "categoria": "saude",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "orcamento-2027",
+      "titulo": "Vereadores votam orçamento de 2027 na terça",
+      "resumo": "Sessão é aberta ao público e começa às 9h na Câmara Municipal.",
+      "data": "2026-12-02",
+      "categoria": "politica",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "safra-milho-sertao",
+      "titulo": "Safra do milho deve crescer 12% no Sertão",
+      "resumo": "Chuvas de novembro ajudaram o plantio em Ipueiras e Nova Russas.",
+      "data": "2026-12-02",
+      "categoria": "economia",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "agua-no-sertao",
+      "titulo": "Quatro anos de seca, três adutoras e um poço que nunca secou",
+      "resumo": "Reportagem percorreu 480 km entre Crateús e Independência para entender por que a água chega em alguns distritos e não chega em outros.",
+      "data": "2026-12-01",
+      "categoria": "sertao",
+      "fonte": "Equipe GB",
+      "imagem": "assets/hero-sertao.jpg",
+      "destaque": true,
+      "url": ""
+    },
+    {
+      "id": "feira-agricultura-familiar",
+      "titulo": "Feira da Agricultura Familiar muda de endereço",
+      "resumo": "A partir de sábado, feirantes ocupam a praça em frente ao mercado.",
+      "data": "2026-12-01",
+      "categoria": "economia",
+      "fonte": "Redação",
+      "imagem": "assets/feira.jpg",
+      "destaque": false,
+      "url": ""
+    },
+    {
+      "id": "ceramica-nova-russas",
+      "titulo": "Artesãs de Nova Russas levam cerâmica a feira em Fortaleza",
+      "resumo": "Grupo de 14 artesãs representa o Sertão dos Crateús no evento.",
+      "data": "2026-12-01",
+      "categoria": "cultura",
+      "fonte": "Redação",
+      "imagem": "",
+      "destaque": false,
+      "url": ""
+    }
+  ]
+}
