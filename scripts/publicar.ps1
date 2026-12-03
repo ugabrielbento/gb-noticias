@@ -1,6 +1,6 @@
 
 # Publica o site: verifica os dados, copia site/ para docs/ e sobe o ?v= do CSS/JS.
-# Uso: pwsh scripts/publicar.ps1
+# Uso: powershell -ExecutionPolicy Bypass -File scripts/publicar.ps1
 # Se a verificacao falhar, nada e copiado.
 
 $ErrorActionPreference = 'Stop'
@@ -14,16 +14,21 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
+# Sobe o ?v= de styles.css e app.js no index.html, para o visitante nao ver cache velho.
+function Subir([string]$texto, [string]$arquivo) {
+    $padrao = [regex]::Escape($arquivo) + '\?v=(\d+)'
+    $m = [regex]::Match($texto, $padrao)
+    if (-not $m.Success) { return $texto }
+    $novo = '{0}?v={1}' -f $arquivo, ([int]$m.Groups[1].Value + 1)
+    return $texto.Replace($m.Value, $novo)
+}
+
 Write-Host '== subindo versao do CSS/JS' -ForegroundColor Cyan
 $html = Join-Path $raiz 'site/index.html'
 $conteudo = Get-Content $html -Raw
-$conteudo = [regex]::Replace($conteudo, 'styles\.css\?v=(\d+)', {
-    param($m) 'styles.css?v=' + ([int]$m.Groups[1].Value + 1)
-})
-$conteudo = [regex]::Replace($conteudo, 'app\.js\?v=(\d+)', {
-    param($m) 'app.js?v=' + ([int]$m.Groups[1].Value + 1)
-})
-Set-Content $html $conteudo -NoNewline
+$conteudo = Subir $conteudo 'styles.css'
+$conteudo = Subir $conteudo 'app.js'
+Set-Content -Path $html -Value $conteudo -NoNewline
 
 Write-Host '== copiando site/ para docs/' -ForegroundColor Cyan
 $docs = Join-Path $raiz 'docs'

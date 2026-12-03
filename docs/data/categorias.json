@@ -1,0 +1,12 @@
+{
+  "categorias": [
+    { "id": "crateus", "nome": "Crateús", "slug": "crateus" },
+    { "id": "politica", "nome": "Política", "slug": "politica" },
+    { "id": "economia", "nome": "Economia", "slug": "economia" },
+    { "id": "educacao", "nome": "Educação", "slug": "educacao" },
+    { "id": "saude", "nome": "Saúde", "slug": "saude" },
+    { "id": "esporte", "nome": "Esporte", "slug": "esporte" },
+    { "id": "cultura", "nome": "Cultura", "slug": "cultura" },
+    { "id": "sertao", "nome": "Sertão", "slug": "sertao" }
+  ]
+}

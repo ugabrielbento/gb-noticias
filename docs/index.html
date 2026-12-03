@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GB Notícias</title>
+  <meta name="description" content="GB Notícias — notícias por categoria, com fonte e data.">
+  <link rel="canonical" href="">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="./"><span class="marca__gb">GB</span> Notícias</a>
+      <p class="topo__data" id="data-atual"></p>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Notícias</h1>
+    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria"></nav>
+    <ul class="lista" id="lista"></ul>
+  </main>
+
+  <footer class="rodape">
+    <p>GB Notícias — conteúdo de <span id="ano"></span>.</p>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
