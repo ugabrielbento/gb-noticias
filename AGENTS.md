@@ -52,7 +52,8 @@ rascunho anterior ao protótipo e **não** representam o layout aprovado.
 - Não existe `python` global — use `uv run python ...`.
 - Servir local: `uv run python -m http.server 8000 --directory site`.
 - Verificar dados: `uv run python scripts/verificar.py` (código 1 = erro).
-- Publicar: `pwsh scripts/publicar.ps1` (verifica, copia e sobe o `?v=`).
+- Rebaixar fontes: `uv run python scripts/baixar_fontes.py`.
+- Publicar: `powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1`.
 
 ## `docs/` é cópia publicada de `site/`
 
@@ -80,7 +81,11 @@ suba o número você mesmo, senão quem já visitou continua na versão velha.
 - Cores: `papel #FBF9F4`, `tinta #161412`, `tinta-suave #5B544C`,
   `linha #E2DDD2`, `destaque #C1121F`, `destaque-escuro #8C0D14`,
   `destaque-fundo #F7E7E7`, `fundo-alt #F3EFE8`.
-- Tipografia: títulos em `Newsreader`, texto e navegação em `Inter`.
+- Tipografia: títulos em `Newsreader`, texto e navegação em `Inter`. As duas
+  são **hospedadas no site** (`site/assets/fontes/*.woff2` + `site/fontes.css`,
+  gerados por `scripts/baixar_fontes.py`) — não use link do Google Fonts.
+  `Newsreader` é variável (peso 200–800) e tem itálico; use o itálico em
+  reportagem longa.
 - Referências de roupagem: NYT/Guardian (hierarquia manchete→chamadas→colunas),
   Folha/G1 (plantão e últimas por horário), FT/Estadão (linha fina e kicker).
 - Regional real: 13 municípios do Sertão dos Crateús, 13 distritos, BR-226,

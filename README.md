@@ -33,6 +33,7 @@ GB Notícias/
 ├─ site/                  Fonte do site (é aqui que se edita)
 │  ├─ index.html          Página inicial
 │  ├─ styles.css          Estilos
+│  ├─ fontes.css          @font-face das fontes hospedadas (gerado)
 │  ├─ app.js              Lê os JSON e monta a página
 │  ├─ data/
 │  │  ├─ noticias.json    As notícias
@@ -44,6 +45,7 @@ GB Notícias/
 ├─ assets-originais/      Arquivos-fonte da marca (cdr, aep, pdf)
 └─ scripts/
    ├─ verificar.py        Confere os dados antes de publicar
+   ├─ baixar_fontes.py    Baixa Newsreader/Inter e gera site/fontes.css
    └─ publicar.ps1        Verifica, copia site/ para docs/ e sobe a versão
 ```
 
@@ -56,8 +58,11 @@ uv run python -m http.server 8000 --directory site
 # conferir os dados antes de publicar
 uv run python scripts/verificar.py
 
+# rebaixar as fontes (só quando trocar a tipografia)
+uv run python scripts/baixar_fontes.py
+
 # publicar (verifica + copia para docs/ + sobe o ?v=)
-pwsh scripts/publicar.ps1
+powershell -ExecutionPolicy Bypass -File scripts\publicar.ps1
 ```
 
 Não existe `python` global nesta máquina — use sempre `uv run python`.
