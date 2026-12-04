@@ -1,31 +1,78 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GB Notícias</title>
-  <meta name="description" content="GB Notícias — notícias por categoria, com fonte e data.">
-  <link rel="canonical" href="">
-  <link rel="stylesheet" href="styles.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Notícias — Crateús e o Sertão dos Crateús</title>
+<meta name="description" content="Notícias de Crateús e do Sertão dos Crateús: cidade, política, economia, educação, saúde, esporte, cultura e sertão.">
+<meta name="theme-color" content="#161412">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GB Notícias">
+<meta property="og:description" content="O Sertão de Crateús, de cabo a rabo.">
+<meta property="og:image" content="assets/logo-gabriel-bento-vermelho.png">
+<link rel="icon" href="assets/logo-gb-vermelho.png">
+<link rel="stylesheet" href="fontes.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <header class="topo">
-    <div class="topo__interno">
-      <a class="marca" href="./"><span class="marca__gb">GB</span> Notícias</a>
-      <p class="topo__data" id="data-atual"></p>
-    </div>
-  </header>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-  <main>
-    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Notícias</h1>
-    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria"></nav>
-    <ul class="lista" id="lista"></ul>
+<header class="topo">
+  <div class="barra">
+    <p class="barra__local">Crateús · Ceará</p>
+    <p class="barra__data" id="data"></p>
+  </div>
+
+  <div class="cabecalho">
+    <a class="marca" href="./" aria-label="GB Notícias — página inicial">
+      <img class="marca__simbolo" src="assets/logo-gb-vermelho.png" alt="" width="52" height="52">
+      <span class="marca__texto">
+        <span class="marca__nome">GB Notícias</span>
+        <span class="marca__tagline">O Sertão de Crateús, de cabo a rabo</span>
+      </span>
+    </a>
+
+    <div class="controles">
+      <label class="busca">
+        <span class="sr-only">Buscar notícias</span>
+        <input id="busca" type="search" placeholder="Buscar em Crateús" autocomplete="off">
+      </label>
+      <a class="apoie" href="#assine">Apoie o jornal</a>
+    </div>
+  </div>
+
+  <nav class="navegacao" aria-label="Editorias">
+    <ul class="navegacao__links" id="nav"></ul>
+    <p class="ao-vivo"><span aria-hidden="true">●</span> Plantão 24h</p>
+  </nav>
+  <div class="regra regra--grossa"></div>
+  <div class="regra"></div>
+</header>
+
+<div class="corpo">
+  <main id="conteudo" class="conteudo">
+    <noscript><p class="aviso">Este site precisa de JavaScript para mostrar as notícias.</p></noscript>
   </main>
 
-  <footer class="rodape">
-    <p>GB Notícias — conteúdo de <span id="ano"></span>.</p>
-  </footer>
+  <aside class="lateral" aria-label="Publicidade e mais lidas"></aside>
+</div>
 
-  <script src="app.js?v=2"></script>
+<footer class="rodape" id="assine">
+  <div class="rodape__grade">
+    <div class="rodape__marca">
+      <img src="assets/logo-gb-vermelho.png" alt="" width="40" height="40">
+      <span class="rodape__nome">GB Notícias</span>
+    </div>
+    <p class="rodape__descricao">Jornalismo local independente em Crateús e no Sertão dos Crateús desde 2026.</p>
+    <div class="rodape__colunas" id="rodape-colunas"></div>
+  </div>
+  <div class="regra"></div>
+  <div class="rodape__base">
+    <p>© 2026 GB Notícias · Crateús, Ceará</p>
+    <p>Feito no Sertão</p>
+  </div>
+</footer>
+
+<script src="app.js?v=2"></script>
 </body>
 </html>

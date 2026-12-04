@@ -96,6 +96,8 @@ def main() -> int:
             continue
         conferir_campos("noticias.json", i, n, CAMPOS_NOTICIA)
         data_valida("noticias.json", i, n, "data")
+        if n.get("hora") and not re.match(r"^\d{2}:\d{2}$", str(n["hora"])):
+            erros.append(f"{chave('noticias.json', i, n)}: 'hora' deve ser HH:MM, veio {n['hora']!r}")
         ident = str(n.get("id", ""))
         if ident in vistos:
             erros.append(f"noticias.json[{i}]: id repetido ({ident})")

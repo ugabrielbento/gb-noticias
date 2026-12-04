@@ -4,6 +4,7 @@
   "noticias": [
     {
       "id": "asfalto-sao-vicente",
+      "hora": "15:02",
       "titulo": "Asfalto prometido em 2023 chega ao bairro São Vicente — e a obra não termina",
       "resumo": "Moradores convivem há três anos com buracos e poeira na porta de casa. Prefeitura diz que retomada depende de repasse estadual; empresa responsável alega atraso no pagamento.",
       "data": "2026-12-03",
@@ -15,6 +16,7 @@
     },
     {
       "id": "emprestimo-saneamento",
+      "hora": "13:40",
       "titulo": "Assembleia aprova empréstimo de R$ 40 mi para saneamento em 13 municípios",
       "resumo": "Recurso vai para obras de esgotamento no Sertão dos Crateús. Votação teve 28 votos favoráveis e 4 contrários.",
       "data": "2026-12-03",
@@ -26,6 +28,7 @@
     },
     {
       "id": "frigorifico-ipueiras",
+      "hora": "11:20",
       "titulo": "Frigorífico de ovinos abre 120 vagas e muda a rotina de Ipueiras",
       "resumo": "Agroindústria da COOPERAMUNS atende cerca de 50 produtores da região e começa a operar em janeiro.",
       "data": "2026-12-03",
