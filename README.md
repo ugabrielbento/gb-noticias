@@ -6,7 +6,8 @@ Site estático: HTML, CSS e JavaScript puros, sem build, sem banco de dados, sem
 servidor. As notícias e os anúncios são dois arquivos JSON que você edita à mão.
 Publicação pelo GitHub Pages a partir da pasta `docs/`.
 
-- **No ar:** (ainda não publicado)
+- **No ar:** https://ugabrielbento.github.io/gb-noticias/
+- **Repositório:** https://github.com/ugabrielbento/gb-noticias
 - **Protótipo aprovado:** `design/gb-noticias.fig`
 - **Público:** moradores de Crateús e dos 13 municípios do Sertão dos Crateús
 

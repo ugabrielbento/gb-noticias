@@ -76,6 +76,8 @@ suba o número você mesmo, senão quem já visitou continua na versão velha.
 - Imagens em `site/assets/`, anúncios em `site/assets/anuncios/`. JPG/PNG abaixo
   de ~200 KB.
 
+- **No ar:** https://ugabrielbento.github.io/gb-noticias/ (GitHub Pages, fonte em `docs/`)
+
 ## Identidade
 
 - Logo: monograma GB vermelho/preto (`site/assets/logo-gb-vermelho.png`) +
