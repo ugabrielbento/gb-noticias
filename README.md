@@ -153,7 +153,7 @@ Não existe `python` global nesta máquina — use sempre `uv run python`.
 ### Card de compartilhamento (Discord, WhatsApp, X, Facebook)
 
 O preview do link vem das tags `og:` no `index.html` e da imagem
-`site/assets/social/card-2026-v1.jpg` (1200×630, JPG, 110 KB), gerada por
+`site/assets/social/card-2026-v2.jpg` (1200×630, JPG, 46 KB), gerada por
 `scripts/gerar_card.py`.
 
 Três regras que já custaram tempo:

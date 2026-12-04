@@ -58,7 +58,7 @@ rascunho anterior ao protótipo e **não** representam o layout aprovado.
 
 ## Card social (Discord, WhatsApp, X, Facebook)
 
-- `site/assets/social/card-2026-v1.jpg` (1200×630, JPG, ~110 KB), gerado por
+- `site/assets/social/card-2026-v2.jpg` (1200×630, JPG, ~46 KB), gerado por
   `scripts/gerar_card.py`. Registrado como tela `Card social` no `.fig`.
 - `og:image` e `og:url` são **absolutos**. WebP não renderiza em WhatsApp e
   Discord; acima de ~300 KB o preview é descartado.
