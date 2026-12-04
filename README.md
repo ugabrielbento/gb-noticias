@@ -144,7 +144,7 @@ Não existe `python` global nesta máquina — use sempre `uv run python`.
 | `anunciante` | sim | nome que aparece |
 | `tipo` | sim | `loja`, `prefeitura`, `estado` ou `federacao` |
 | `inicio` / `fim` | sim | contrato; fora do período o anúncio não aparece |
-| `posicoes` | sim | `retangulo` (300×250), `meia-pagina` (300×600), `guia`, `faixa-mobile` (320×100), `institucional` |
+| `posicoes` | sim | `retangulo` (300×250), `meia-pagina` (300×600), `guia`, `faixa-mobile` (320×100) |
 | `imagem` | banners | caminho dentro de `site/` |
 | `contato` | guia | telefone exibido na lista |
 | `url` / `whatsapp` | não | destino do clique |

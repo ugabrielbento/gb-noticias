@@ -83,7 +83,10 @@ Arquivo: `site\data\anuncios.json`.
 | `meia-pagina` | 300 × 600 px | meio da barra lateral |
 | `faixa-mobile` | 320 × 100 px | celular |
 | `guia` | só nome e telefone | lista "Guia de Crateús" |
-| `institucional` | só nome | prefeitura, estado, União |
+
+Posição sem anúncio contratado mostra a arte **"Anuncie aqui"**. Órgãos
+públicos (prefeitura, estado, União) entram nas mesmas posições, com
+`"tipo": "prefeitura"`, `"estado"` ou `"federacao"`.
 
 Salve o arquivo em `site\assets\anuncios\` (PNG ou JPG).
 

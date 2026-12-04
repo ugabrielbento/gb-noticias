@@ -1,5 +1,5 @@
 {
-  "_leia": "Fonte única dos anúncios. Um objeto por contrato. Não use acento em 'id'. Datas no formato AAAA-MM-DD. 'inicio' e 'fim' são o período contratado: fora dele o anúncio não aparece.",
+  "_leia": "Fonte unica dos anuncios. Um objeto por contrato. Nao use acento em 'id'. Datas no formato AAAA-MM-DD. 'inicio' e 'fim' sao o periodo contratado: fora dele o anuncio nao aparece. Posicoes sem anuncio mostram a arte 'Anuncie aqui'.",
   "atualizado": "2026-12-03",
   "anuncios": [
     {
@@ -16,59 +16,8 @@
       "url": "",
       "inicio": "2026-12-01",
       "fim": "2027-12-31",
-      "posicoes": ["retangulo", "meia-pagina", "guia", "faixa-mobile"],
+      "posicoes": ["retangulo", "guia", "faixa-mobile"],
       "destaque": true
-    },
-    {
-      "id": "prefeitura-crateus",
-      "anunciante": "Prefeitura de Crateús",
-      "tipo": "prefeitura",
-      "ramo": "Avisos e editais",
-      "bairro": "",
-      "contato": "",
-      "whatsapp": "",
-      "imagem": "",
-      "chamada": "",
-      "apoio": "",
-      "url": "",
-      "inicio": "2026-12-01",
-      "fim": "2027-12-31",
-      "posicoes": ["institucional"],
-      "destaque": false
-    },
-    {
-      "id": "governo-ceara",
-      "anunciante": "Governo do Ceará",
-      "tipo": "estado",
-      "ramo": "Regional Sertão",
-      "bairro": "",
-      "contato": "",
-      "whatsapp": "",
-      "imagem": "",
-      "chamada": "",
-      "apoio": "",
-      "url": "",
-      "inicio": "2026-12-01",
-      "fim": "2027-12-31",
-      "posicoes": ["institucional"],
-      "destaque": false
-    },
-    {
-      "id": "governo-federal",
-      "anunciante": "Governo Federal",
-      "tipo": "federacao",
-      "ramo": "Repasses e programas",
-      "bairro": "",
-      "contato": "",
-      "whatsapp": "",
-      "imagem": "",
-      "chamada": "",
-      "apoio": "",
-      "url": "",
-      "inicio": "2026-12-01",
-      "fim": "2027-12-31",
-      "posicoes": ["institucional"],
-      "destaque": false
     }
   ]
 }

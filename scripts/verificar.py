@@ -27,7 +27,7 @@ ASSETS = RAIZ / "site"
 DATA_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CAMPOS_NOTICIA = ("id", "titulo", "resumo", "data", "categoria", "fonte")
 CAMPOS_ANUNCIO = ("id", "anunciante", "tipo", "inicio", "fim", "posicoes")
-POSICOES = {"retangulo", "meia-pagina", "guia", "faixa-mobile", "institucional"}
+POSICOES = {"retangulo", "meia-pagina", "guia", "faixa-mobile"}
 TIPOS = {"loja", "prefeitura", "estado", "federacao"}
 
 erros: list[str] = []

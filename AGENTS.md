@@ -66,9 +66,11 @@ suba o número você mesmo, senão quem já visitou continua na versão velha.
 - `site/data/noticias.json` — `{ "noticias": [...] }`. Campo `destaque: true`
   põe na manchete; `imagem` é caminho relativo a `site/`.
 - `site/data/anuncios.json` — `{ "anuncios": [...] }`. `posicoes` aceita
-  `retangulo` (300×250), `meia-pagina` (300×600), `guia`, `faixa-mobile`
-  (320×100) e `institucional`. `inicio`/`fim` são o contrato: fora do período o
-  anúncio não aparece. `tipo` é `loja`, `prefeitura`, `estado` ou `federacao`.
+  `retangulo` (300×250), `meia-pagina` (300×600), `guia` e `faixa-mobile`
+  (320×100). `inicio`/`fim` são o contrato: fora do período o anúncio não
+  aparece. `tipo` é `loja`, `prefeitura`, `estado` ou `federacao`. Posição sem
+  anúncio mostra a arte "Anuncie aqui" — **nunca** preencher com anunciante
+  fictício.
 - `site/data/categorias.json` — editorias. Categoria de notícia precisa existir
   aqui, senão o verificador aborta.
 - Imagens em `site/assets/`, anúncios em `site/assets/anuncios/`. JPG/PNG abaixo
