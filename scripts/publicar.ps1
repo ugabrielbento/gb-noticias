@@ -33,6 +33,10 @@ Set-Content -Path $html -Value $conteudo -NoNewline
 Write-Host '== copiando site/ para docs/' -ForegroundColor Cyan
 $docs = Join-Path $raiz 'docs'
 New-Item -ItemType Directory -Force -Path $docs | Out-Null
+
+# docs/ e gerado: limpar antes evita arquivo orfao (card antigo, imagem removida).
+Get-ChildItem $docs -Force | Where-Object { $_.Name -ne 'CNAME' } | Remove-Item -Recurse -Force
+
 Copy-Item (Join-Path $raiz 'site/*') $docs -Recurse -Force
 
 Write-Host '== pronto' -ForegroundColor Green

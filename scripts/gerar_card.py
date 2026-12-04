@@ -1,6 +1,10 @@
-"""Gera o card de compartilhamento (Open Graph) 1200x630.
+"""Gera o card de compartilhamento (Open Graph) 1200x630, no desenho escolhido.
 
 Roda com `uv run --with pillow python scripts/gerar_card.py`.
+
+Desenho "cor da marca": vermelho chapado + monograma plano branco, como G1 e
+BBC fazem. Escolhido porque o link circula em miniatura no WhatsApp e Discord,
+onde cor solida e forma simples sobrevivem e foto com texto nao.
 
 Por que JPG e por que o nome carrega a versao:
   - WhatsApp e Discord nao renderizam WebP em preview;
@@ -22,17 +26,17 @@ from PIL import Image, ImageDraw, ImageFont
 RAIZ = Path(__file__).resolve().parent.parent
 CACHE = RAIZ / "design" / "fontes-cache"
 SAIDA = RAIZ / "site" / "assets" / "social"
-FOTO = RAIZ / "site" / "assets" / "obra.jpg"
-LOGO = RAIZ / "site" / "assets" / "logo-gb-vermelho.png"
+LOGO = RAIZ / "assets-originais" / "LOGO COLORIDA.png"
 
-VERSAO = "v1"
+VERSAO = "v2"
 NOME = f"card-2026-{VERSAO}.jpg"
 LARGURA, ALTURA = 1200, 630
 
-PAPEL = (251, 249, 244)
-TINTA = (22, 20, 18)
-SUAVE = (91, 84, 76)
 VERMELHO = (193, 18, 31)
+VERMELHO_ESCURO = (140, 13, 20)
+BRANCO = (255, 255, 255)
+ROSA_CLARO = (250, 214, 217)
+ROSA_LINHA = (226, 120, 126)
 
 FONTES = {
     "Newsreader": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/Newsreader%5Bopsz,wght%5D.ttf",
@@ -66,67 +70,63 @@ def texto_espacado(draw: ImageDraw.ImageDraw, xy, texto, f, cor, espaco) -> None
         x += draw.textlength(ch, font=f) + espaco
 
 
-def foto_recortada(caixa: tuple[int, int]) -> Image.Image:
-    largura, altura = caixa
-    img = Image.open(FOTO).convert("RGB")
-    alvo = largura / altura
-    original = img.width / img.height
-    if original > alvo:
-        nova_l = int(img.height * alvo)
-        img = img.crop(((img.width - nova_l) // 2, 0, (img.width + nova_l) // 2, img.height))
-    else:
-        nova_a = int(img.width / alvo)
-        img = img.crop((0, (img.height - nova_a) // 2, img.width, (img.height + nova_a) // 2))
-    return img.resize((largura, altura), Image.LANCZOS)
+def monograma_plano(altura: int) -> Image.Image:
+    """Achata o monograma 3D em branco solido, preservando a silhueta.
+
+    O relevo metálico do arquivo original não sobrevive ao tamanho de miniatura:
+    em 300 px ele vira mancha. Chapado, a forma continua legível.
+    """
+    src = Image.open(LOGO).convert("RGBA")
+    src = src.crop((0, 0, src.width, 519))  # só o monograma, acima do wordmark
+
+    saida = Image.new("RGBA", src.size, (0, 0, 0, 0))
+    px_src, px_out = src.load(), None
+    px_out = saida.load()
+
+    for y in range(src.height):
+        for x in range(src.width):
+            _, _, _, a = px_src[x, y]
+            if a < 12:
+                continue
+            px_out[x, y] = (*BRANCO, a)
+
+    caixa = saida.getbbox()
+    saida = saida.crop(caixa)
+    largura = int(saida.width * altura / saida.height)
+    return saida.resize((largura, altura), Image.LANCZOS)
 
 
 def main() -> int:
-    for caminho in (FOTO, LOGO):
-        if not caminho.exists():
-            print(f"arquivo nao encontrado: {caminho}", file=sys.stderr)
-            return 1
+    if not LOGO.exists():
+        print(f"logo nao encontrada: {LOGO}", file=sys.stderr)
+        return 1
 
-    card = Image.new("RGB", (LARGURA, ALTURA), PAPEL)
+    card = Image.new("RGB", (LARGURA, ALTURA), VERMELHO)
     draw = ImageDraw.Draw(card)
 
-    # Barra de tinta no topo, como no site.
-    draw.rectangle((0, 0, LARGURA, 10), fill=TINTA)
+    # Fio escuro no topo: dá acabamento e evita que a peça "flutue" no feed.
+    draw.rectangle((0, 0, LARGURA, 10), fill=VERMELHO_ESCURO)
 
-    # Coluna da marca
-    x = 72
-    logo = Image.open(LOGO).convert("RGBA")
-    h_logo = 132
-    w_logo = int(logo.width * h_logo / logo.height)
-    logo = logo.resize((w_logo, h_logo), Image.LANCZOS)
-    card.paste(logo, (x - 8, 108), logo)
+    x = 76
+    texto_espacado(draw, (x, 74), "CRATEÚS · CEARÁ · DESDE 2026",
+                   fonte("Inter", 15, 700), ROSA_CLARO, 3.2)
 
-    y = 268
-    draw.text((x, y), "GB Notícias", font=fonte("Newsreader", 96, 700), fill=TINTA)
-    y += 118
+    simbolo = monograma_plano(146)
+    card.paste(simbolo, (x - 4, 118), simbolo)
 
-    regra = fonte("Inter", 19, 600)
-    texto_espacado(draw, (x + 2, y), "O SERTÃO DE CRATEÚS, DE CABO A RABO", regra, VERMELHO, 3.2)
+    draw.text((x, 292), "GB Notícias", font=fonte("Newsreader", 116, 700), fill=BRANCO)
 
-    y += 46
-    draw.text((x, y), "Crateús · Ceará", font=fonte("Inter", 18, 500), fill=SUAVE)
+    draw.rectangle((x, 444, LARGURA - 76, 446), fill=ROSA_LINHA)
 
-    # Foto à direita, sangrada na margem
-    foto_w, foto_h = 486, 442
-    foto = foto_recortada((foto_w, foto_h))
-    card.paste(foto, (LARGURA - foto_w - 72, 94))
+    draw.text((x, 470), "O Sertão de Crateús, de cabo a rabo",
+              font=fonte("Inter", 23, 400), fill=ROSA_CLARO)
 
-    # Fio fino separando a base
-    draw.rectangle((72, ALTURA - 74, LARGURA - 72, ALTURA - 73), fill=(226, 221, 210))
-    draw.text(
-        (72, ALTURA - 58),
-        "Notícias de Crateús e do Sertão dos Crateús",
-        font=fonte("Inter", 17, 400),
-        fill=SUAVE,
-    )
+    texto_espacado(draw, (x, 536), "NOTÍCIAS DE CRATEÚS E DO SERTÃO DOS CRATEÚS",
+                   fonte("Inter", 13, 600), (250, 214, 217), 2.6)
 
     SAIDA.mkdir(parents=True, exist_ok=True)
     destino = SAIDA / NOME
-    card.save(destino, "JPEG", quality=88, optimize=True, progressive=True)
+    card.save(destino, "JPEG", quality=90, optimize=True, progressive=True)
 
     kb = destino.stat().st_size / 1024
     print(f"{destino.relative_to(RAIZ)}: {LARGURA}x{ALTURA}, {kb:.0f} KB")
