@@ -150,8 +150,27 @@ Não existe `python` global nesta máquina — use sempre `uv run python`.
 | `contato` | guia | telefone exibido na lista |
 | `url` / `whatsapp` | não | destino do clique |
 
-### Verificação
+### Card de compartilhamento (Discord, WhatsApp, X, Facebook)
 
+O preview do link vem das tags `og:` no `index.html` e da imagem
+`site/assets/social/card-2026-v1.jpg` (1200×630, JPG, 110 KB), gerada por
+`scripts/gerar_card.py`.
+
+Três regras que já custaram tempo:
+
+1. **`og:image` e `og:url` têm de ser absolutos.** Caminho relativo não gera
+   preview.
+2. **JPG, não WebP.** WhatsApp e Discord não renderizam WebP no preview.
+   Acima de ~300 KB o preview também é descartado.
+3. **Trocar a arte exige trocar o nome do arquivo.** Os scrapers guardam o card
+   pela URL. Ao mudar o visual, gere `card-2026-v2.jpg`, atualize as tags e
+   publique.
+
+**Discord** guarda o preview por URL e não tem ferramenta de re-scrape. Se a
+URL já foi colada antes das tags existirem, ela fica sem card: use uma URL nova
+(`?v=2`, que não muda o `canonical`) ou outra página.
+
+### Verificação
 `scripts/verificar.py` aborta se achar JSON inválido, campo vazio, data fora do
 formato, categoria inexistente, id repetido ou imagem faltando. Rode antes de
 publicar; o `publicar.ps1` roda sozinho.
